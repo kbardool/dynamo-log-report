@@ -1,0 +1,86 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 6,
+            "passed": 2,
+            "failed": 4,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1784688922.0212886,
+            "stop": 1784688922.0677686
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::test_report_exists",
+                "status": "passed",
+                "duration": 0.0007382809999398887,
+                "start": 1784688922.0465748,
+                "stop": 1784688922.0475943,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_report_nonempty",
+                "status": "passed",
+                "duration": 0.00041673099622130394,
+                "start": 1784688922.047876,
+                "stop": 1784688922.048455,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_report_has_correct_fields",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0005509670299943537,
+                "start": 1784688922.0486493,
+                "stop": 1784688922.0596402,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_report_has_correct_fields():\n        \"\"\"The report file has the correct fields.(success criterion 3)\"\"\"\n        report = json.loads(Path(\"/app/report.json\").read_text())\n>       assert \"total_requests\" in report, \"missing total_requests\"\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: argument of type 'int' is not iterable\n\n/tests/test_outputs.py:16: TypeError",
+                "message": "The test failed in the call phase"
+            },
+            {
+                "name": "test_outputs.py::test_report_values",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0004936620243825018,
+                "start": 1784688922.0598762,
+                "stop": 1784688922.0623279,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_report_values():\n        \"\"\"The report file has the correct types. (success criterion 4,5)\"\"\"\n        report = json.loads(Path(\"/app/report.json\").read_text())\n>       assert isinstance(report[\"total_requests\"], int), \"total_requests is not an int\"\n                          ^^^^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: 'int' object is not subscriptable\n\n/tests/test_outputs.py:23: TypeError",
+                "message": "The test failed in the call phase"
+            },
+            {
+                "name": "test_outputs.py::test_report_values_nonnegative",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0005230349488556385,
+                "start": 1784688922.0625536,
+                "stop": 1784688922.0648339,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_report_values_nonnegative():\n        \"\"\"The report file has non-negative values.(success criterion 4,5)\"\"\"\n        report = json.loads(Path(\"/app/report.json\").read_text())\n>       assert report[\"total_requests\"] >= 0, \"total_requests is negative\"\n               ^^^^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: 'int' object is not subscriptable\n\n/tests/test_outputs.py:30: TypeError",
+                "message": "The test failed in the call phase"
+            },
+            {
+                "name": "test_outputs.py::test_report_top_path_nonempty",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0005129679921083152,
+                "start": 1784688922.0651052,
+                "stop": 1784688922.0675602,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_report_top_path_nonempty():\n        \"\"\"The report file has a non-empty top_path.(success criterion 6)\"\"\"\n        report = json.loads(Path(\"/app/report.json\").read_text())\n>       assert report[\"top_path\"], \"top_path is empty\"\n               ^^^^^^^^^^^^^^^^^^\nE       TypeError: 'int' object is not subscriptable\n\n/tests/test_outputs.py:36: TypeError",
+                "message": "The test failed in the call phase"
+            }
+        ]
+    }
+}

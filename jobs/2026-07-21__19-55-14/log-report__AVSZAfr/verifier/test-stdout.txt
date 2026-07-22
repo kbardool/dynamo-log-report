@@ -1,0 +1,58 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.14, pytest-8.4.1, pluggy-1.6.0
+rootdir: /tests
+plugins: json-ctrf-0.3.5
+collected 6 items
+
+../tests/test_outputs.py ..FFFF                                          [100%]
+
+=================================== FAILURES ===================================
+________________________ test_report_has_correct_fields ________________________
+
+    def test_report_has_correct_fields():
+        """The report file has the correct fields.(success criterion 3)"""
+        report = json.loads(Path("/app/report.json").read_text())
+>       assert "total_requests" in report, "missing total_requests"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: argument of type 'int' is not iterable
+
+/tests/test_outputs.py:16: TypeError
+______________________________ test_report_values ______________________________
+
+    def test_report_values():
+        """The report file has the correct types. (success criterion 4,5)"""
+        report = json.loads(Path("/app/report.json").read_text())
+>       assert isinstance(report["total_requests"], int), "total_requests is not an int"
+                          ^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: 'int' object is not subscriptable
+
+/tests/test_outputs.py:23: TypeError
+________________________ test_report_values_nonnegative ________________________
+
+    def test_report_values_nonnegative():
+        """The report file has non-negative values.(success criterion 4,5)"""
+        report = json.loads(Path("/app/report.json").read_text())
+>       assert report["total_requests"] >= 0, "total_requests is negative"
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: 'int' object is not subscriptable
+
+/tests/test_outputs.py:30: TypeError
+________________________ test_report_top_path_nonempty _________________________
+
+    def test_report_top_path_nonempty():
+        """The report file has a non-empty top_path.(success criterion 6)"""
+        report = json.loads(Path("/app/report.json").read_text())
+>       assert report["top_path"], "top_path is empty"
+               ^^^^^^^^^^^^^^^^^^
+E       TypeError: 'int' object is not subscriptable
+
+/tests/test_outputs.py:36: TypeError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED ../tests/test_outputs.py::test_report_exists
+PASSED ../tests/test_outputs.py::test_report_nonempty
+FAILED ../tests/test_outputs.py::test_report_has_correct_fields - TypeError: ...
+FAILED ../tests/test_outputs.py::test_report_values - TypeError: 'int' object...
+FAILED ../tests/test_outputs.py::test_report_values_nonnegative - TypeError: ...
+FAILED ../tests/test_outputs.py::test_report_top_path_nonempty - TypeError: '...
+========================= 4 failed, 2 passed in 0.05s ==========================
